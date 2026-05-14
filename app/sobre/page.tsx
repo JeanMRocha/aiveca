@@ -91,22 +91,14 @@ export default function SobrePage() {
       </section>
 
       {/* Team */}
-      <section className="max-w-7xl mx-auto px-4 w-full">
+      <section className="max-w-7xl mx-auto px-4 w-full text-center">
         <h2 className="text-3xl font-bold text-brand-brown dark:text-white text-center mb-12">O Time</h2>
-        <div className="flex gap-16 justify-center items-center max-w-2xl mx-auto">
-          <div className="text-center">
-            <div className="w-24 h-24 mx-auto bg-brand-cream dark:bg-slate-800 rounded-full mb-3 flex items-center justify-center hover:scale-110 transition cursor-pointer group">
-              <span className="text-5xl group-hover:text-6xl transition">👨‍🌾</span>
-            </div>
-            <p className="font-semibold text-brand-brown dark:text-white">Jean</p>
-            <p className="text-sm text-brand-brown-light dark:text-slate-400">Eng. Agrônomo</p>
+        <div className="flex gap-12 justify-center items-center">
+          <div className="w-20 h-20 bg-brand-cream dark:bg-slate-800 rounded-full flex items-center justify-center hover:scale-125 transition cursor-pointer" title="Jean - Eng. Agrônomo">
+            <span className="text-4xl">👨‍🌾</span>
           </div>
-          <div className="text-center">
-            <div className="w-24 h-24 mx-auto bg-brand-cream dark:bg-slate-800 rounded-full mb-3 flex items-center justify-center hover:scale-110 transition cursor-pointer group">
-              <span className="text-5xl group-hover:text-6xl transition">👩‍🌾</span>
-            </div>
-            <p className="font-semibold text-brand-brown dark:text-white">Maysa</p>
-            <p className="text-sm text-brand-brown-light dark:text-slate-400">Eng. Agrônoma</p>
+          <div className="w-20 h-20 bg-brand-cream dark:bg-slate-800 rounded-full flex items-center justify-center hover:scale-125 transition cursor-pointer" title="Maysa - Eng. Agrônoma">
+            <span className="text-4xl">👩‍🌾</span>
           </div>
         </div>
       </section>
