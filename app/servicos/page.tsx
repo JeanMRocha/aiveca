@@ -83,16 +83,16 @@ export default function ServicosPage() {
           {services.map((service) => (
             <div
               key={service.id}
-              className="border border-brand-cream rounded-lg p-8 bg-white shadow-sm hover:shadow-md transition"
+              className="border border-brand-cream dark:border-slate-700 rounded-lg p-8 bg-white dark:bg-slate-800 shadow-sm hover:shadow-md transition"
             >
-              <h2 className="text-2xl font-bold text-brand-brown mb-2">{service.name}</h2>
-              <p className="text-brand-brown-light text-sm mb-4">{service.category}</p>
-              <p className="text-brand-brown mb-6">{service.longDescription}</p>
+              <h2 className="text-2xl font-bold text-brand-brown dark:text-white mb-2">{service.name}</h2>
+              <p className="text-brand-brown-light dark:text-slate-400 text-sm mb-4">{service.category}</p>
+              <p className="text-brand-brown dark:text-slate-300 mb-6">{service.longDescription}</p>
 
               {/* Features */}
               <ul className="space-y-2 mb-6">
                 {service.features.map((feature, idx) => (
-                  <li key={idx} className="flex items-start gap-2 text-sm text-brand-brown">
+                  <li key={idx} className="flex items-start gap-2 text-sm text-brand-brown dark:text-slate-300">
                     <span className="text-brand-green font-bold">✓</span>
                     <span>{feature}</span>
                   </li>
@@ -100,17 +100,17 @@ export default function ServicosPage() {
               </ul>
 
               {/* Details */}
-              <div className="border-t border-brand-cream pt-4 mb-6">
+              <div className="border-t border-brand-cream dark:border-slate-700 pt-4 mb-6">
                 <div className="grid grid-cols-2 gap-4 text-center">
                   <div>
-                    <p className="text-sm text-brand-brown-light">Valor</p>
+                    <p className="text-sm text-brand-brown-light dark:text-slate-400">Valor</p>
                     <p className="text-xl font-bold text-brand-green">
                       {formatCurrency(service.price)}
                     </p>
                   </div>
                   <div>
-                    <p className="text-sm text-brand-brown-light">Prazo</p>
-                    <p className="text-xl font-bold text-brand-brown">{service.deadline} dias</p>
+                    <p className="text-sm text-brand-brown-light dark:text-slate-400">Prazo</p>
+                    <p className="text-xl font-bold text-brand-brown dark:text-white">{service.deadline} dias</p>
                   </div>
                 </div>
               </div>
@@ -128,35 +128,35 @@ export default function ServicosPage() {
       </section>
 
       {/* FAQ Section */}
-      <section className="bg-brand-cream py-12 px-4">
+      <section className="bg-brand-cream dark:bg-slate-800 py-12 px-4">
         <div className="max-w-3xl mx-auto">
-          <h2 className="text-3xl font-bold text-brand-brown text-center mb-8">Dúvidas Frequentes</h2>
+          <h2 className="text-3xl font-bold text-brand-brown dark:text-white text-center mb-8">Dúvidas Frequentes</h2>
 
           <div className="space-y-4">
-            <details className="border border-brand-brown rounded-lg p-4 cursor-pointer">
-              <summary className="font-semibold text-brand-brown">Como funciona o processo?</summary>
-              <p className="mt-3 text-brand-brown-light">
+            <details className="border border-brand-brown dark:border-slate-700 rounded-lg p-4 cursor-pointer">
+              <summary className="font-semibold text-brand-brown dark:text-white">Como funciona o processo?</summary>
+              <p className="mt-3 text-brand-brown-light dark:text-slate-400">
                 Após criar sua conta, você preenche um formulário com informações sobre sua propriedade e demanda. Jean ou Maysa entrará em contato para detalhar o escopo. Após acordo, é feita a solicitação e o acompanhamento até a conclusão.
               </p>
             </details>
 
-            <details className="border border-brand-brown rounded-lg p-4 cursor-pointer">
-              <summary className="font-semibold text-brand-brown">Qual é o prazo médio?</summary>
-              <p className="mt-3 text-brand-brown-light">
+            <details className="border border-brand-brown dark:border-slate-700 rounded-lg p-4 cursor-pointer">
+              <summary className="font-semibold text-brand-brown dark:text-white">Qual é o prazo médio?</summary>
+              <p className="mt-3 text-brand-brown-light dark:text-slate-400">
                 Os prazos variam conforme o serviço (10-30 dias conforme descrito). Pedidos urgentes podem ser acomodados sob análise.
               </p>
             </details>
 
-            <details className="border border-brand-brown rounded-lg p-4 cursor-pointer">
-              <summary className="font-semibold text-brand-brown">Como é feita a comunicação?</summary>
-              <p className="mt-3 text-brand-brown-light">
+            <details className="border border-brand-brown dark:border-slate-700 rounded-lg p-4 cursor-pointer">
+              <summary className="font-semibold text-brand-brown dark:text-white">Como é feita a comunicação?</summary>
+              <p className="mt-3 text-brand-brown-light dark:text-slate-400">
                 Todo acompanhamento é feito via portal (dentro da sua conta), com mensagens diretas, upload de documentos e histórico completo da solicitação.
               </p>
             </details>
 
-            <details className="border border-brand-brown rounded-lg p-4 cursor-pointer">
-              <summary className="font-semibold text-brand-brown">Qual é a forma de pagamento?</summary>
-              <p className="mt-3 text-brand-brown-light">
+            <details className="border border-brand-brown dark:border-slate-700 rounded-lg p-4 cursor-pointer">
+              <summary className="font-semibold text-brand-brown dark:text-white">Qual é a forma de pagamento?</summary>
+              <p className="mt-3 text-brand-brown-light dark:text-slate-400">
                 Utilizamos Mercado Pago para pagamento seguro. Você pode pagar via cartão, transferência ou outros meios disponíveis na plataforma.
               </p>
             </details>
@@ -165,9 +165,9 @@ export default function ServicosPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-brand-green text-white py-12 px-4">
+      <section className="bg-brand-green dark:bg-brand-green dark:bg-opacity-20 text-white py-12 px-4">
         <div className="max-w-7xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-6">Pronto para começar?</h2>
+          <h2 className="text-3xl font-bold mb-6 text-white">Pronto para começar?</h2>
           <Link
             href="/cadastro"
             className="inline-block px-8 py-3 bg-white text-brand-green rounded-lg font-medium hover:bg-opacity-90 transition"
