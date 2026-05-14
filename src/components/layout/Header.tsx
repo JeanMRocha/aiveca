@@ -2,17 +2,31 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Moon, Sun } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { Menu, X, Moon, Sun, User, Globe } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);
+  const [language, setLanguage] = useState('pt-BR');
   const pathname = usePathname();
+  const profileMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setIsDark(document.documentElement.classList.contains('dark'));
+  }, []);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (profileMenuRef.current && !profileMenuRef.current.contains(event.target as Node)) {
+        setIsProfileMenuOpen(false);
+      }
+    }
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
   const isActive = (href: string) => pathname === href;
@@ -67,47 +81,196 @@ export function Header() {
               </Link>
             ))}
 
-            {/* Auth Links + Theme Toggle */}
-            <div className="flex gap-4 border-l border-brand-cream dark:border-slate-800 pl-8 items-center">
-              <button
-                onClick={toggleTheme}
-                className="p-2 rounded-lg hover:bg-brand-cream dark:hover:bg-slate-800 transition"
-                aria-label="Alternar tema"
-              >
-                {isDark ? (
-                  <Sun className="w-5 h-5 text-brand-cream" />
-                ) : (
-                  <Moon className="w-5 h-5 text-brand-brown" />
+            {/* Profile Menu */}
+            <div className="flex gap-2 border-l border-brand-cream dark:border-slate-800 pl-8 items-center relative" ref={profileMenuRef}>
+              <div className="relative">
+                <button
+                  onClick={() => setIsProfileMenuOpen(!isProfileMenuOpen)}
+                  className="p-2 rounded-lg hover:bg-brand-cream dark:hover:bg-slate-800 transition flex items-center gap-2"
+                  aria-label="Menu de usuário"
+                >
+                  <User className="w-5 h-5 text-brand-brown dark:text-brand-cream" />
+                </button>
+
+                {/* Dropdown Menu */}
+                {isProfileMenuOpen && (
+                  <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-slate-800 rounded-lg shadow-lg border border-brand-cream dark:border-slate-700 py-2 z-50">
+                    {/* Login/Cadastro Section */}
+                    <div className="px-2 py-2 border-b border-brand-cream dark:border-slate-700">
+                      <Link
+                        href="/login"
+                        className="block px-4 py-2 text-sm text-brand-brown dark:text-brand-cream hover:bg-brand-cream dark:hover:bg-slate-700 rounded transition"
+                        onClick={() => setIsProfileMenuOpen(false)}
+                      >
+                        Fazer Login
+                      </Link>
+                      <Link
+                        href="/cadastro"
+                        className="block px-4 py-2 text-sm text-brand-brown dark:text-brand-cream hover:bg-brand-cream dark:hover:bg-slate-700 rounded transition"
+                        onClick={() => setIsProfileMenuOpen(false)}
+                      >
+                        Criar Conta
+                      </Link>
+                    </div>
+
+                    {/* Language Section */}
+                    <div className="px-2 py-2 border-b border-brand-cream dark:border-slate-700">
+                      <div className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-brand-brown-light dark:text-slate-400 uppercase">
+                        <Globe className="w-4 h-4" />
+                        Idioma
+                      </div>
+                      <button
+                        onClick={() => {
+                          setLanguage('pt-BR');
+                          setIsProfileMenuOpen(false);
+                        }}
+                        className={cn(
+                          'block w-full text-left px-4 py-2 text-sm rounded transition',
+                          language === 'pt-BR'
+                            ? 'bg-brand-green text-white'
+                            : 'text-brand-brown dark:text-brand-cream hover:bg-brand-cream dark:hover:bg-slate-700'
+                        )}
+                      >
+                        Português (BR)
+                      </button>
+                      <button
+                        onClick={() => {
+                          setLanguage('en-US');
+                          setIsProfileMenuOpen(false);
+                        }}
+                        className={cn(
+                          'block w-full text-left px-4 py-2 text-sm rounded transition',
+                          language === 'en-US'
+                            ? 'bg-brand-green text-white'
+                            : 'text-brand-brown dark:text-brand-cream hover:bg-brand-cream dark:hover:bg-slate-700'
+                        )}
+                      >
+                        English
+                      </button>
+                      <button
+                        onClick={() => {
+                          setLanguage('es-ES');
+                          setIsProfileMenuOpen(false);
+                        }}
+                        className={cn(
+                          'block w-full text-left px-4 py-2 text-sm rounded transition',
+                          language === 'es-ES'
+                            ? 'bg-brand-green text-white'
+                            : 'text-brand-brown dark:text-brand-cream hover:bg-brand-cream dark:hover:bg-slate-700'
+                        )}
+                      >
+                        Español
+                      </button>
+                    </div>
+
+                    {/* Theme Section */}
+                    <div className="px-2 py-2">
+                      <button
+                        onClick={() => {
+                          toggleTheme();
+                          setIsProfileMenuOpen(false);
+                        }}
+                        className="flex w-full items-center gap-3 px-4 py-2 text-sm text-brand-brown dark:text-brand-cream hover:bg-brand-cream dark:hover:bg-slate-700 rounded transition"
+                      >
+                        {isDark ? (
+                          <>
+                            <Sun className="w-4 h-4" />
+                            <span>Modo Claro</span>
+                          </>
+                        ) : (
+                          <>
+                            <Moon className="w-4 h-4" />
+                            <span>Modo Escuro</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
                 )}
-              </button>
-              <Link
-                href="/login"
-                className="text-sm font-medium text-brand-brown dark:text-brand-cream hover:text-brand-green dark:hover:text-brand-green"
-              >
-                Entrar
-              </Link>
-              <Link
-                href="/cadastro"
-                className="px-4 py-2 bg-brand-green text-white rounded text-sm font-medium hover:bg-opacity-90"
-              >
-                Cadastrar
-              </Link>
+              </div>
             </div>
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center gap-2">
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-lg hover:bg-brand-cream dark:hover:bg-slate-800 transition"
-              aria-label="Alternar tema"
-            >
-              {isDark ? (
-                <Sun className="w-5 h-5 text-brand-cream" />
-              ) : (
-                <Moon className="w-5 h-5 text-brand-brown" />
+          <div className="md:hidden flex items-center gap-2 relative" ref={profileMenuRef}>
+            <div className="relative">
+              <button
+                onClick={() => setIsProfileMenuOpen(!isProfileMenuOpen)}
+                className="p-2 rounded-lg hover:bg-brand-cream dark:hover:bg-slate-800 transition"
+                aria-label="Menu de usuário"
+              >
+                <User className="w-6 h-6 text-brand-brown dark:text-brand-cream" />
+              </button>
+
+              {/* Mobile Dropdown */}
+              {isProfileMenuOpen && (
+                <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-slate-800 rounded-lg shadow-lg border border-brand-cream dark:border-slate-700 py-2 z-50">
+                  <Link
+                    href="/login"
+                    className="block px-4 py-2 text-sm text-brand-brown dark:text-brand-cream hover:bg-brand-cream dark:hover:bg-slate-700 rounded transition"
+                    onClick={() => setIsProfileMenuOpen(false)}
+                  >
+                    Fazer Login
+                  </Link>
+                  <Link
+                    href="/cadastro"
+                    className="block px-4 py-2 text-sm text-brand-brown dark:text-brand-cream hover:bg-brand-cream dark:hover:bg-slate-700 rounded transition"
+                    onClick={() => setIsProfileMenuOpen(false)}
+                  >
+                    Criar Conta
+                  </Link>
+                  <div className="border-t border-brand-cream dark:border-slate-700 my-2"></div>
+                  <button
+                    onClick={() => {
+                      setLanguage('pt-BR');
+                      setIsProfileMenuOpen(false);
+                    }}
+                    className={cn(
+                      'block w-full text-left px-4 py-2 text-xs rounded transition',
+                      language === 'pt-BR'
+                        ? 'bg-brand-green text-white'
+                        : 'text-brand-brown dark:text-brand-cream hover:bg-brand-cream dark:hover:bg-slate-700'
+                    )}
+                  >
+                    Português
+                  </button>
+                  <button
+                    onClick={() => {
+                      setLanguage('en-US');
+                      setIsProfileMenuOpen(false);
+                    }}
+                    className={cn(
+                      'block w-full text-left px-4 py-2 text-xs rounded transition',
+                      language === 'en-US'
+                        ? 'bg-brand-green text-white'
+                        : 'text-brand-brown dark:text-brand-cream hover:bg-brand-cream dark:hover:bg-slate-700'
+                    )}
+                  >
+                    English
+                  </button>
+                  <div className="border-t border-brand-cream dark:border-slate-700 my-2"></div>
+                  <button
+                    onClick={() => {
+                      toggleTheme();
+                      setIsProfileMenuOpen(false);
+                    }}
+                    className="flex w-full items-center gap-3 px-4 py-2 text-sm text-brand-brown dark:text-brand-cream hover:bg-brand-cream dark:hover:bg-slate-700 rounded transition"
+                  >
+                    {isDark ? (
+                      <>
+                        <Sun className="w-4 h-4" />
+                        <span>Claro</span>
+                      </>
+                    ) : (
+                      <>
+                        <Moon className="w-4 h-4" />
+                        <span>Escuro</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               )}
-            </button>
+            </div>
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
             >

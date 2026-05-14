@@ -35,24 +35,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   if (!mounted) return <>{children}</>;
 
-  return (
-    <>
-      {children}
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `
-            const theme = localStorage.getItem('theme');
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            if (theme === 'dark' || (theme === null && prefersDark)) {
-              document.documentElement.classList.add('dark');
-            } else {
-              document.documentElement.classList.remove('dark');
-            }
-          `,
-        }}
-      />
-    </>
-  );
+  return <>{children}</>;
+
 }
 
 export function useTheme() {
