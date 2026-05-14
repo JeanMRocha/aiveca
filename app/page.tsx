@@ -28,10 +28,10 @@ export default function Home() {
   return (
     <div className="flex flex-col gap-16">
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-brand-brown to-brand-brown-light text-white py-20 px-4">
+      <section className="bg-gradient-to-r from-brand-brown to-brand-brown-light dark:from-slate-900 dark:to-slate-800 text-white py-20 px-4">
         <div className="max-w-7xl mx-auto text-center">
-          <h1 className="text-5xl font-bold mb-6">Consultoria Agronômica Especializada</h1>
-          <p className="text-xl text-brand-cream mb-8 max-w-2xl mx-auto">
+          <h1 className="text-5xl font-bold mb-6 text-white">Consultoria Agronômica Especializada</h1>
+          <p className="text-xl text-brand-cream dark:text-slate-300 mb-8 max-w-2xl mx-auto">
             Jean e Maysa — Engenheiros Agrônomos com expertise em crédito rural, documentação agrícola e consultoria técnica.
           </p>
           <div className="flex gap-4 justify-center flex-wrap">
@@ -53,18 +53,18 @@ export default function Home() {
 
       {/* Services Preview */}
       <section className="max-w-7xl mx-auto px-4 py-12">
-        <h2 className="text-4xl font-bold text-brand-brown text-center mb-12">Serviços</h2>
+        <h2 className="text-4xl font-bold text-brand-brown dark:text-brand-cream text-center mb-12">Serviços</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {services.map((service, idx) => {
             const Icon = service.icon;
             return (
               <div
                 key={idx}
-                className="p-6 bg-white border-l-4 border-brand-green rounded-lg shadow-sm hover:shadow-md transition"
+                className="p-6 bg-white dark:bg-slate-800 border-l-4 border-brand-green rounded-lg shadow-sm hover:shadow-md transition"
               >
                 <Icon className="w-8 h-8 text-brand-green mb-4" />
-                <h3 className="text-lg font-semibold text-brand-brown mb-2">{service.title}</h3>
-                <p className="text-brand-brown-light text-sm">{service.description}</p>
+                <h3 className="text-lg font-semibold text-brand-brown dark:text-white mb-2">{service.title}</h3>
+                <p className="text-brand-brown-light dark:text-slate-400 text-sm">{service.description}</p>
               </div>
             );
           })}
@@ -80,14 +80,14 @@ export default function Home() {
       </section>
 
       {/* About Preview */}
-      <section className="bg-brand-cream py-12 px-4">
+      <section className="bg-brand-cream dark:bg-slate-800 py-12 px-4">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl font-bold text-brand-brown text-center mb-8">Sobre Nós</h2>
+          <h2 className="text-4xl font-bold text-brand-brown dark:text-white text-center mb-8">Sobre Nós</h2>
           <div className="max-w-3xl mx-auto text-center">
-            <p className="text-brand-brown mb-6 text-lg">
+            <p className="text-brand-brown dark:text-slate-300 mb-6 text-lg">
               AIVECA é uma consultoria especializada em agronomia, fundada por Jean e Maysa, Engenheiros Agrônomos com experiência em:
             </p>
-            <ul className="text-left space-y-3 mb-8 text-brand-brown">
+            <ul className="text-left space-y-3 mb-8 text-brand-brown dark:text-slate-300">
               <li className="flex items-start gap-3">
                 <span className="text-brand-green font-bold">✓</span>
                 <span>Elaboração de projetos de crédito rural para Sicoob</span>
@@ -116,10 +116,10 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="bg-brand-green text-white py-12 px-4">
+      <section className="bg-brand-green dark:bg-brand-green dark:bg-opacity-20 text-white dark:text-white py-12 px-4">
         <div className="max-w-7xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-6">Pronto para começar?</h2>
-          <p className="text-xl mb-8 opacity-90">
+          <h2 className="text-3xl font-bold mb-6 text-white">Pronto para começar?</h2>
+          <p className="text-xl mb-8 opacity-90 dark:opacity-80">
             Abra sua conta e solicite um de nossos serviços hoje mesmo
           </p>
           <div className="flex gap-4 justify-center flex-wrap">

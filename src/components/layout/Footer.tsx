@@ -4,7 +4,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-brand-brown text-white mt-16">
+    <footer className="bg-brand-brown dark:bg-slate-950 text-white mt-16">
       <div className="max-w-7xl mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           {/* Brand */}
@@ -87,7 +87,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-brand-brown-light pt-8 text-center text-sm text-brand-cream">
+        <div className="border-t border-brand-brown-light dark:border-slate-800 pt-8 text-center text-sm text-brand-cream dark:text-slate-400">
           <p>
             © {currentYear} AIVECA Consultoria. Desenvolvido com{' '}
             <span className="text-brand-green">♥</span>
