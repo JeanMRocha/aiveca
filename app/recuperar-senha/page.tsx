@@ -33,31 +33,31 @@ export default function RecuperarSenhaPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-8">
+    <div className="min-h-screen flex items-center justify-center px-4 py-8 bg-brand-cream dark:bg-slate-950">
       <div className="w-full max-w-md">
-        <div className="bg-white rounded-lg shadow-md p-8">
+        <div className="bg-white dark:bg-slate-800 rounded-lg shadow-md p-8">
           {/* Header */}
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold text-brand-brown mb-2">Recuperar Senha</h1>
-            <p className="text-brand-brown-light">Digite seu email para receber um link de recuperação</p>
+            <h1 className="text-3xl font-bold text-brand-brown dark:text-white mb-2">Recuperar Senha</h1>
+            <p className="text-brand-brown-light dark:text-slate-400">Digite seu email para receber um link de recuperação</p>
           </div>
 
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-4">
             {error && (
-              <div className="p-4 bg-red-50 border border-red-200 text-red-700 rounded">
+              <div className="p-4 bg-red-50 dark:bg-red-950 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-200 rounded">
                 {error}
               </div>
             )}
 
             {message && (
-              <div className="p-4 bg-green-50 border border-green-200 text-green-700 rounded">
+              <div className="p-4 bg-green-50 dark:bg-green-950 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-200 rounded">
                 {message}
               </div>
             )}
 
             <div>
-              <label className="block text-sm font-medium text-brand-brown mb-2">
+              <label className="block text-sm font-medium text-brand-brown dark:text-white mb-2">
                 Email
               </label>
               <input
@@ -65,7 +65,7 @@ export default function RecuperarSenhaPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full px-4 py-2 border border-brand-cream rounded-lg focus:outline-none focus:border-brand-green"
+                className="w-full px-4 py-2 border border-brand-cream dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-brand-brown dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-brand-green dark:focus:border-brand-green"
                 placeholder="seu@email.com"
               />
             </div>
@@ -81,7 +81,7 @@ export default function RecuperarSenhaPage() {
 
           {/* Links */}
           <div className="mt-6 space-y-2 text-center text-sm">
-            <p className="text-brand-brown-light">
+            <p className="text-brand-brown-light dark:text-slate-400">
               <Link href="/login" className="text-brand-green hover:underline font-medium">
                 Voltar ao login
               </Link>
@@ -91,7 +91,7 @@ export default function RecuperarSenhaPage() {
 
         {/* Back to Home */}
         <div className="text-center mt-6">
-          <Link href="/" className="text-brand-brown-light hover:text-brand-green">
+          <Link href="/" className="text-brand-brown-light dark:text-slate-400 hover:text-brand-green">
             ← Voltar para a página inicial
           </Link>
         </div>

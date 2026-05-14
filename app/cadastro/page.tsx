@@ -66,25 +66,25 @@ export default function CadastroPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-8">
+    <div className="min-h-screen flex items-center justify-center px-4 py-8 bg-brand-cream dark:bg-slate-950">
       <div className="w-full max-w-md">
-        <div className="bg-white rounded-lg shadow-md p-8">
+        <div className="bg-white dark:bg-slate-800 rounded-lg shadow-md p-8">
           {/* Header */}
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold text-brand-brown mb-2">Cadastro</h1>
-            <p className="text-brand-brown-light">Crie sua conta AIVECA</p>
+            <h1 className="text-3xl font-bold text-brand-brown dark:text-white mb-2">Cadastro</h1>
+            <p className="text-brand-brown-light dark:text-slate-400">Crie sua conta AIVECA</p>
           </div>
 
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-4">
             {error && (
-              <div className="p-4 bg-red-50 border border-red-200 text-red-700 rounded">
+              <div className="p-4 bg-red-50 dark:bg-red-950 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-200 rounded">
                 {error}
               </div>
             )}
 
             <div>
-              <label className="block text-sm font-medium text-brand-brown mb-2">
+              <label className="block text-sm font-medium text-brand-brown dark:text-white mb-2">
                 Nome Completo
               </label>
               <input
@@ -93,13 +93,13 @@ export default function CadastroPage() {
                 value={formData.full_name}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-2 border border-brand-cream rounded-lg focus:outline-none focus:border-brand-green"
+                className="w-full px-4 py-2 border border-brand-cream dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-brand-brown dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-brand-green dark:focus:border-brand-green"
                 placeholder="Seu nome"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-brand-brown mb-2">
+              <label className="block text-sm font-medium text-brand-brown dark:text-white mb-2">
                 Email
               </label>
               <input
@@ -108,13 +108,13 @@ export default function CadastroPage() {
                 value={formData.email}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-2 border border-brand-cream rounded-lg focus:outline-none focus:border-brand-green"
+                className="w-full px-4 py-2 border border-brand-cream dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-brand-brown dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-brand-green dark:focus:border-brand-green"
                 placeholder="seu@email.com"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-brand-brown mb-2">
+              <label className="block text-sm font-medium text-brand-brown dark:text-white mb-2">
                 Telefone (Opcional)
               </label>
               <input
@@ -122,13 +122,13 @@ export default function CadastroPage() {
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
-                className="w-full px-4 py-2 border border-brand-cream rounded-lg focus:outline-none focus:border-brand-green"
+                className="w-full px-4 py-2 border border-brand-cream dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-brand-brown dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-brand-green dark:focus:border-brand-green"
                 placeholder="(XX) XXXXX-XXXX"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-brand-brown mb-2">
+              <label className="block text-sm font-medium text-brand-brown dark:text-white mb-2">
                 Senha
               </label>
               <input
@@ -137,14 +137,14 @@ export default function CadastroPage() {
                 value={formData.password}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-2 border border-brand-cream rounded-lg focus:outline-none focus:border-brand-green"
+                className="w-full px-4 py-2 border border-brand-cream dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-brand-brown dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-brand-green dark:focus:border-brand-green"
                 placeholder="••••••••"
               />
-              <p className="text-xs text-brand-brown-light mt-1">Mínimo 6 caracteres</p>
+              <p className="text-xs text-brand-brown-light dark:text-slate-400 mt-1">Mínimo 6 caracteres</p>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-brand-brown mb-2">
+              <label className="block text-sm font-medium text-brand-brown dark:text-white mb-2">
                 Confirmar Senha
               </label>
               <input
@@ -153,7 +153,7 @@ export default function CadastroPage() {
                 value={formData.passwordConfirm}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-2 border border-brand-cream rounded-lg focus:outline-none focus:border-brand-green"
+                className="w-full px-4 py-2 border border-brand-cream dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-brand-brown dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-brand-green dark:focus:border-brand-green"
                 placeholder="••••••••"
               />
             </div>
@@ -169,7 +169,7 @@ export default function CadastroPage() {
 
           {/* Links */}
           <div className="mt-6 text-center text-sm">
-            <p className="text-brand-brown-light">
+            <p className="text-brand-brown-light dark:text-slate-400">
               Já tem conta?{' '}
               <Link href="/login" className="text-brand-green hover:underline font-medium">
                 Faça login
@@ -178,7 +178,7 @@ export default function CadastroPage() {
           </div>
 
           {/* Terms */}
-          <div className="mt-6 text-center text-xs text-brand-brown-light">
+          <div className="mt-6 text-center text-xs text-brand-brown-light dark:text-slate-400">
             <p>
               Ao se cadastrar, você concorda com nossos{' '}
               <Link href="#" className="text-brand-green hover:underline">
@@ -190,7 +190,7 @@ export default function CadastroPage() {
 
         {/* Back to Home */}
         <div className="text-center mt-6">
-          <Link href="/" className="text-brand-brown-light hover:text-brand-green">
+          <Link href="/" className="text-brand-brown-light dark:text-slate-400 hover:text-brand-green">
             ← Voltar para a página inicial
           </Link>
         </div>
