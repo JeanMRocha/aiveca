@@ -43,8 +43,11 @@ export function Header() {
       <nav className="max-w-7xl mx-auto px-4 py-4">
         <div className="flex justify-between items-center">
           {/* Logo */}
-          <Link href="/" className="font-bold text-2xl text-brand-brown dark:text-brand-cream">
-            AIVECA
+          <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition">
+            <div className="w-10 h-10 bg-brand-green rounded-full flex items-center justify-center text-white font-bold text-lg">
+              A
+            </div>
+            <span className="font-bold text-xl text-brand-brown dark:text-brand-cream hidden sm:inline">AIVECA</span>
           </Link>
 
           {/* Desktop Navigation */}

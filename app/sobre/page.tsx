@@ -93,26 +93,20 @@ export default function SobrePage() {
       {/* Team */}
       <section className="max-w-7xl mx-auto px-4 w-full">
         <h2 className="text-3xl font-bold text-brand-brown dark:text-white text-center mb-12">O Time</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-2xl mx-auto">
+        <div className="flex gap-16 justify-center items-center max-w-2xl mx-auto">
           <div className="text-center">
-            <div className="w-40 h-40 mx-auto bg-brand-cream dark:bg-slate-800 rounded-lg mb-4 flex items-center justify-center">
-              <span className="text-6xl">👨‍🌾</span>
+            <div className="w-24 h-24 mx-auto bg-brand-cream dark:bg-slate-800 rounded-full mb-3 flex items-center justify-center hover:scale-110 transition cursor-pointer group">
+              <span className="text-5xl group-hover:text-6xl transition">👨‍🌾</span>
             </div>
-            <h3 className="text-xl font-bold text-brand-brown dark:text-white mb-2">Jean</h3>
-            <p className="text-brand-brown-light dark:text-slate-400 mb-3">Engenheiro Agrônomo</p>
-            <p className="text-brand-brown dark:text-slate-300 text-sm">
-              Especialista em projetos de crédito rural e gestão agrícola sustentável
-            </p>
+            <p className="font-semibold text-brand-brown dark:text-white">Jean</p>
+            <p className="text-sm text-brand-brown-light dark:text-slate-400">Eng. Agrônomo</p>
           </div>
           <div className="text-center">
-            <div className="w-40 h-40 mx-auto bg-brand-cream dark:bg-slate-800 rounded-lg mb-4 flex items-center justify-center">
-              <span className="text-6xl">👩‍🌾</span>
+            <div className="w-24 h-24 mx-auto bg-brand-cream dark:bg-slate-800 rounded-full mb-3 flex items-center justify-center hover:scale-110 transition cursor-pointer group">
+              <span className="text-5xl group-hover:text-6xl transition">👩‍🌾</span>
             </div>
-            <h3 className="text-xl font-bold text-brand-brown dark:text-white mb-2">Maysa</h3>
-            <p className="text-brand-brown-light dark:text-slate-400 mb-3">Engenheira Agrônoma</p>
-            <p className="text-brand-brown dark:text-slate-300 text-sm">
-              Especialista em documentação rural, legislação agrícola e assessoria técnica
-            </p>
+            <p className="font-semibold text-brand-brown dark:text-white">Maysa</p>
+            <p className="text-sm text-brand-brown-light dark:text-slate-400">Eng. Agrônoma</p>
           </div>
         </div>
       </section>
