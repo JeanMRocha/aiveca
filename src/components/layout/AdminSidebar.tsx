@@ -71,7 +71,7 @@ export function AdminSidebar() {
 
       {/* Sidebar */}
       <aside
-        className={`fixed left-0 top-0 w-64 h-screen bg-brand-brown dark:bg-slate-950 text-white flex flex-col transition-transform md:translate-x-0 ${
+        className={`fixed left-0 top-0 w-64 h-screen bg-brand-brown dark:bg-slate-900 text-white flex flex-col transition-transform md:translate-x-0 ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         } z-40`}
       >
@@ -94,9 +94,9 @@ export function AdminSidebar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setIsOpen(false)}
-                className={`flex items-center gap-3 px-4 py-3 rounded-lg transition ${
+                className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all ${
                   active
-                    ? 'bg-brand-green text-white'
+                    ? 'bg-brand-green text-white font-semibold shadow-lg'
                     : 'text-brand-cream hover:bg-brand-brown-light dark:hover:bg-slate-800'
                 }`}
               >

@@ -1,10 +1,10 @@
-''use client'';
+'use client';
 
-import { useCallback, useEffect, useState } from ''react'';
-import { createClient } from ''@/lib/supabase/client'';
-import type { Database } from ''@/types/database.types'';
+import { useCallback, useEffect, useState } from 'react';
+import { createClient } from '@/lib/supabase/client';
+import type { Database } from '@/types/database.types';
 
-type Ticket = Database[''public''][''Tables''][''tickets''][''Row''];
+type Ticket = Database['public']['Tables']['tickets']['Row'];
 
 export function useTickets() {
   const [tickets, setTickets] = useState<Ticket[]>([]);
@@ -16,14 +16,14 @@ export function useTickets() {
     try {
       setLoading(true);
       const { data, error: fetchError } = await supabase
-        .from(''tickets'')
-        .select(''*'')
-        .order(''created_at'', { ascending: false });
+        .from('tickets')
+        .select('*')
+        .order('created_at', { ascending: false });
 
       if (fetchError) throw fetchError;
       setTickets(data || []);
     } catch (err) {
-      setError(err instanceof Error ? err.message : ''Erro ao carregar tickets'');
+      setError(err instanceof Error ? err.message : 'Erro ao carregar tickets');
     } finally {
       setLoading(false);
     }
@@ -34,9 +34,9 @@ export function useTickets() {
   }, [fetchTickets]);
 
   const createTicket = useCallback(
-    async (ticket: Omit<Ticket, ''id'' | ''created_at'' | ''updated_at''>) => {
+    async (ticket: Omit<Ticket, 'id' | 'created_at' | 'updated_at'>) => {
       const { data, error: createError } = await supabase
-        .from(''tickets'')
+        .from('tickets')
         .insert([ticket])
         .select()
         .single();
@@ -51,9 +51,9 @@ export function useTickets() {
   const updateTicket = useCallback(
     async (id: string, updates: Partial<Ticket>) => {
       const { data, error: updateError } = await supabase
-        .from(''tickets'')
+        .from('tickets')
         .update(updates)
-        .eq(''id'', id)
+        .eq('id', id)
         .select()
         .single();
 
@@ -75,3 +75,4 @@ export function useTickets() {
     updateTicket,
   };
 }
+

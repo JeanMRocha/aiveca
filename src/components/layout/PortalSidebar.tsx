@@ -1,7 +1,7 @@
-''use client'';
+'use client';
 
-import Link from ''next/link'';
-import { usePathname } from ''next/navigation'';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import {
   LayoutDashboard,
   Ticket,
@@ -10,33 +10,33 @@ import {
   LogOut,
   Menu,
   X,
-} from ''lucide-react'';
-import { useState } from ''react'';
+} from 'lucide-react';
+import { useState } from 'react';
 
 const portalMenuItems = [
   {
-    label: ''Dashboard'',
-    href: ''/portal'',
+    label: 'Dashboard',
+    href: '/portal',
     icon: LayoutDashboard,
   },
   {
-    label: ''Solicitações'',
-    href: ''/portal/solicitacoes'',
+    label: 'Solicitações',
+    href: '/portal/solicitacoes',
     icon: Ticket,
   },
   {
-    label: ''Documentos'',
-    href: ''/portal/documentos'',
+    label: 'Documentos',
+    href: '/portal/documentos',
     icon: FileText,
   },
   {
-    label: ''Pagamentos'',
-    href: ''/portal/pagamentos'',
+    label: 'Pagamentos',
+    href: '/portal/pagamentos',
     icon: FileText,
   },
   {
-    label: ''Perfil'',
-    href: ''/portal/perfil'',
+    label: 'Perfil',
+    href: '/portal/perfil',
     icon: Settings,
   },
 ];
@@ -46,8 +46,8 @@ export function PortalSidebar() {
   const [isOpen, setIsOpen] = useState(false);
 
   const isActive = (href: string) => {
-    if (href === ''/portal'') {
-      return pathname === ''/portal'';
+    if (href === '/portal') {
+      return pathname === '/portal';
     }
     return pathname.startsWith(href);
   };
@@ -64,7 +64,7 @@ export function PortalSidebar() {
 
       {/* Sidebar */}
       <aside
-        className={`fixed left-0 top-0 w-64 h-screen bg-brand-green dark:bg-slate-950 text-white flex flex-col transition-transform md:translate-x-0 ${ isOpen ? ''translate-x-0'' : ''-translate-x-full''} z-40`}
+        className={`fixed left-0 top-0 w-64 h-screen bg-brand-green dark:bg-slate-900 text-white flex flex-col transition-transform md:translate-x-0 ${ isOpen ? 'translate-x-0' : '-translate-x-full'} z-40`}
       >
         {/* Logo */}
         <div className="p-6 border-b border-opacity-20 border-white dark:border-slate-800">
@@ -85,7 +85,11 @@ export function PortalSidebar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setIsOpen(false)}
-                className={`flex items-center gap-3 px-4 py-3 rounded-lg transition ${ active ? ''bg-white text-brand-green font-semibold'' : ''text-white hover:bg-opacity-80 hover:bg-white hover:bg-opacity-20''}`}
+                className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all ${
+                  active
+                    ? 'bg-white text-brand-green font-semibold shadow-lg dark:bg-brand-green dark:text-white'
+                    : 'text-white hover:bg-white hover:bg-opacity-15 dark:hover:bg-slate-800'
+                }`}
               >
                 <Icon className="w-5 h-5" />
                 <span className="font-medium">{item.label}</span>
@@ -95,14 +99,14 @@ export function PortalSidebar() {
         </nav>
 
         {/* Footer */}
-        <div className="p-4 border-t border-opacity-20 border-white dark:border-slate-800 space-y-2">
+        <div className="p-4 border-t border-opacity-20 border-white dark:border-slate-700 space-y-2">
           <Link
             href="/"
-            className="flex items-center gap-3 px-4 py-2 text-white hover:bg-opacity-80 hover:bg-white hover:bg-opacity-20 rounded-lg transition"
+            className="flex items-center gap-3 px-4 py-2 text-white hover:bg-white hover:bg-opacity-15 dark:hover:bg-slate-800 rounded-lg transition-all"
           >
             <span>← Site</span>
           </Link>
-          <button className="w-full flex items-center gap-3 px-4 py-2 text-white hover:bg-red-600 rounded-lg transition justify-start">
+          <button className="w-full flex items-center gap-3 px-4 py-2 text-white hover:bg-red-600 dark:hover:bg-red-700 rounded-lg transition-all justify-start font-medium">
             <LogOut className="w-5 h-5" />
             <span>Sair</span>
           </button>

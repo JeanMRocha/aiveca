@@ -1,7 +1,7 @@
-import { Save, MapPin, Phone, Mail } from ''lucide-react'';
+import { Save, MapPin, Phone, Mail } from 'lucide-react';
 
 export const metadata = {
-  title: ''Meu Perfil - Portal AIVECA'',
+  title: 'Meu Perfil - Portal AIVECA',
 };
 
 export default function ProfilePage() {
@@ -126,3 +126,4 @@ export default function ProfilePage() {
     </div>
   );
 }
+

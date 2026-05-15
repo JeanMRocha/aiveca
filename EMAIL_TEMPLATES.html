@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #3D1F0D;
+        }
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #F5F0EB;
+        }
+        .header {
+            background: linear-gradient(135deg, #3D1F0D 0%, #2D1507 100%);
+            padding: 40px 20px;
+            text-align: center;
+            color: white;
+        }
+        .logo {
+            display: inline-block;
+            background: #6B7C2A;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .content {
+            padding: 40px 20px;
+            background: white;
+        }
+        .content p {
+            margin-bottom: 15px;
+            color: #3D1F0D;
+        }
+        .cta-button {
+            display: inline-block;
+            background: #6B7C2A;
+            color: white;
+            padding: 12px 40px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            margin: 20px 0;
+            transition: background 0.3s;
+        }
+        .cta-button:hover {
+            background: #5a6a24;
+        }
+        .button-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .info-box {
+            background: #F5F0EB;
+            padding: 20px;
+            border-left: 4px solid #6B7C2A;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .info-box strong {
+            color: #3D1F0D;
+        }
+        .footer {
+            background: #3D1F0D;
+            color: #F5F0EB;
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+        }
+        .footer a {
+            color: #6B7C2A;
+            text-decoration: none;
+        }
+        .divider {
+            border: 0;
+            border-top: 1px solid #e0e0e0;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ============================================
+     TEMPLATE 1: CONFIRMATION EMAIL
+     ============================================ -->
+
+<div class="email-container">
+    <div class="header">
+        <div class="logo">A</div>
+        <h1>Bem-vindo à AIVECA!</h1>
+        <p>Consultoria em Agronomia</p>
+    </div>
+
+    <div class="content">
+        <p>Olá <strong>{{full_name}}</strong>,</p>
+
+        <p>Obrigado por se cadastrar na AIVECA! Para começar a usar sua conta e acessar nossos serviços, você precisa confirmar seu endereço de email.</p>
+
+        <div class="button-container">
+            <a href="{{confirm_email_url}}" class="cta-button">Confirmar Email</a>
+        </div>
+
+        <p>Ou copie e cole este link no navegador:<br>
+        <small style="word-break: break-all;">{{confirm_email_url}}</small></p>
+
+        <hr class="divider">
+
+        <h3 style="color: #3D1F0D; margin-top: 30px;">O que você pode fazer na AIVECA:</h3>
+        <ul style="margin-left: 20px; color: #6B4226;">
+            <li>📋 Solicitar crédito rural (PRONAF, PRONAMP, Custeio)</li>
+            <li>📄 Regularizar documentação agrícola (CAR, ITR, CCIR)</li>
+            <li>🏢 Acessar consultoria técnica especializada</li>
+            <li>📚 Aprender com conteúdo educacional gratuito</li>
+        </ul>
+
+        <div class="info-box">
+            <strong>⚠️ Segurança:</strong> Se você não criou esta conta, ignore este email. O link expira em 24 horas.
+        </div>
+
+        <p style="margin-top: 30px;">Dúvidas? <a href="https://aiveca.com.br/contato" style="color: #6B7C2A;">Entre em contato conosco</a></p>
+    </div>
+
+    <div class="footer">
+        <p>AIVECA - Consultoria em Agronomia</p>
+        <p><a href="https://aiveca.com.br">aiveca.com.br</a> | <a href="https://aiveca.com.br/contato">Contato</a></p>
+        <p style="margin-top: 15px; color: #999;">© 2026 AIVECA. Todos os direitos reservados.</p>
+    </div>
+</div>
+
+<!-- ============================================
+     TEMPLATE 2: PASSWORD RESET EMAIL
+     ============================================ -->
+
+<br><br><br>
+
+<div class="email-container">
+    <div class="header">
+        <div class="logo">🔐</div>
+        <h1>Redefinir Senha</h1>
+        <p>AIVECA Consultoria</p>
+    </div>
+
+    <div class="content">
+        <p>Olá <strong>{{full_name}}</strong>,</p>
+
+        <p>Você solicitou a redefinição de senha para sua conta AIVECA. Clique no botão abaixo para criar uma nova senha.</p>
+
+        <div class="button-container">
+            <a href="{{reset_password_url}}" class="cta-button">Redefinir Senha</a>
+        </div>
+
+        <p>Ou copie e cole este link:<br>
+        <small style="word-break: break-all;">{{reset_password_url}}</small></p>
+
+        <div class="info-box">
+            <strong>⏱️ Importante:</strong> Este link expira em <strong>1 hora</strong>. Se não conseguir redefinir dentro deste prazo, solicite um novo link.
+        </div>
+
+        <div class="info-box" style="background: #FFF3CD; border-left-color: #B85835;">
+            <strong style="color: #B85835;">🛡️ Segurança:</strong> Se você não solicitou esta redefinição, ignore este email. Sua senha permanecerá a mesma.
+        </div>
+
+        <p style="margin-top: 30px;">Ainda tendo problemas? <a href="https://aiveca.com.br/contato" style="color: #6B7C2A;">Contacte nosso suporte</a></p>
+    </div>
+
+    <div class="footer">
+        <p>AIVECA - Consultoria em Agronomia</p>
+        <p><a href="https://aiveca.com.br">aiveca.com.br</a></p>
+        <p style="margin-top: 15px; color: #999;">© 2026 AIVECA. Todos os direitos reservados.</p>
+    </div>
+</div>
+
+<!-- ============================================
+     TEMPLATE 3: WELCOME EMAIL (AFTER CONFIRMATION)
+     ============================================ -->
+
+<br><br><br>
+
+<div class="email-container">
+    <div class="header">
+        <div class="logo">🌾</div>
+        <h1>Conta Confirmada!</h1>
+        <p>Bem-vindo ao Portal AIVECA</p>
+    </div>
+
+    <div class="content">
+        <p>Parabéns, <strong>{{full_name}}</strong>!</p>
+
+        <p>Sua conta AIVECA foi confirmada com sucesso. Agora você tem acesso total ao nosso portal!</p>
+
+        <div class="button-container">
+            <a href="https://aiveca.com.br/portal" class="cta-button">Acessar Meu Portal</a>
+        </div>
+
+        <h3 style="color: #3D1F0D; margin-top: 30px;">🚀 Próximos Passos:</h3>
+        <ol style="margin-left: 20px; color: #6B4226;">
+            <li><strong>Complete seu perfil</strong> - Adicione informações sobre sua propriedade</li>
+            <li><strong>Conheça nossos serviços</strong> - Veja as soluções disponíveis</li>
+            <li><strong>Crie sua primeira solicitação</strong> - Começe a usar nossos serviços</li>
+            <li><strong>Acompanhe o andamento</strong> - Receba atualizações em tempo real</li>
+        </ol>
+
+        <div class="info-box">
+            <strong>💡 Dica:</strong> Explore nosso <a href="https://aiveca.com.br/blog" style="color: #6B7C2A;">blog</a> e <a href="https://aiveca.com.br/educacional" style="color: #6B7C2A;">conteúdo educacional</a> para aprender mais sobre agronomia e crédito rural.
+        </div>
+
+        <h3 style="color: #3D1F0D; margin-top: 30px;">❓ Dúvidas?</h3>
+        <p>Nossa equipe está aqui para ajudar! Acesse <a href="https://aiveca.com.br/contato" style="color: #6B7C2A;">nossa página de contato</a> ou responda este email.</p>
+    </div>
+
+    <div class="footer">
+        <p><strong>AIVECA - Consultoria em Agronomia</strong></p>
+        <p>Jean e Maysa - Engenheiros Agrônomos</p>
+        <p><a href="https://aiveca.com.br">aiveca.com.br</a> | <a href="https://aiveca.com.br/contato">Contato</a></p>
+        <p style="margin-top: 15px; color: #999;">© 2026 AIVECA. Todos os direitos reservados.</p>
+    </div>
+</div>
+
+</body>
+</html>

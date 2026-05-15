@@ -1,17 +1,17 @@
-import { Download, FileText } from ''lucide-react'';
+import { Download, FileText } from 'lucide-react';
 
 const documents = [
   {
-    id: ''1'',
-    name: ''RG_frente.pdf'',
-    type: ''Identidade'',
-    size: ''1.2 MB'',
-    date: ''2024-03-15'',
+    id: '1',
+    name: 'RG_frente.pdf',
+    type: 'Identidade',
+    size: '1.2 MB',
+    date: '2024-03-15',
   },
 ];
 
 export const metadata = {
-  title: ''Meus Documentos - Portal AIVECA'',
+  title: 'Meus Documentos - Portal AIVECA',
 };
 
 export default function DocumentsPage() {
@@ -68,3 +68,4 @@ export default function DocumentsPage() {
     </div>
   );
 }
+

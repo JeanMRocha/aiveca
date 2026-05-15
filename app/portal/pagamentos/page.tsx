@@ -1,24 +1,24 @@
-import { DollarSign, CreditCard } from ''lucide-react'';
+import { DollarSign, CreditCard } from 'lucide-react';
 
 const payments = [
   {
-    id: ''1'',
-    service: ''Crédito Rural PRONAF'',
-    amount: ''R$ 3.500'',
-    status: ''pendente'',
-    dueDate: ''2024-04-15'',
+    id: '1',
+    service: 'Crédito Rural PRONAF',
+    amount: 'R$ 3.500',
+    status: 'pendente',
+    dueDate: '2024-04-15',
   },
   {
-    id: ''2'',
-    service: ''Regularização CAR'',
-    amount: ''R$ 2.000'',
-    status: ''pago'',
-    paidDate: ''2024-03-10'',
+    id: '2',
+    service: 'Regularização CAR',
+    amount: 'R$ 2.000',
+    status: 'pago',
+    paidDate: '2024-03-10',
   },
 ];
 
 export const metadata = {
-  title: ''Meus Pagamentos - Portal AIVECA'',
+  title: 'Meus Pagamentos - Portal AIVECA',
 };
 
 export default function PaymentsPage() {
@@ -71,9 +71,9 @@ export default function PaymentsPage() {
                   {payment.service}
                 </h3>
                 <p className="text-sm text-brand-brown-light dark:text-slate-400">
-                  {payment.status === ''pago''
-                    ? `Pago em ${new Date(payment.paidDate!).toLocaleDateString(''pt-BR'')}`
-                    : `Vencimento em ${new Date(payment.dueDate!).toLocaleDateString(''pt-BR'')}`}
+                  {payment.status === 'pago'
+                    ? `Pago em ${new Date(payment.paidDate!).toLocaleDateString('pt-BR')}`
+                    : `Vencimento em ${new Date(payment.dueDate!).toLocaleDateString('pt-BR')}`}
                 </p>
               </div>
             </div>
@@ -82,9 +82,9 @@ export default function PaymentsPage() {
                 {payment.amount}
               </p>
               <span
-                className={`inline-block mt-2 px-3 py-1 rounded-full text-xs font-semibold ${ payment.status === ''pago'' ? ''bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200'' : ''bg-orange-100 dark:bg-orange-900 text-orange-800 dark:text-orange-200''}`}
+                className={`inline-block mt-2 px-3 py-1 rounded-full text-xs font-semibold ${ payment.status === 'pago' ? 'bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200' : 'bg-orange-100 dark:bg-orange-900 text-orange-800 dark:text-orange-200'}`}
               >
-                {payment.status === ''pago'' ? ''Pago'' : ''Pendente''}
+                {payment.status === 'pago' ? 'Pago' : 'Pendente'}
               </span>
             </div>
           </div>
@@ -105,3 +105,4 @@ export default function PaymentsPage() {
     </div>
   );
 }
+

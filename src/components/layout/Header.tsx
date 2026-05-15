@@ -1,18 +1,48 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { Menu, X, Moon, Sun, User, Globe } from 'lucide-react';
+import { usePathname, useRouter } from 'next/navigation';
+import { Menu, X, Moon, Sun, User, Globe, LogOut } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
+import { createClient } from '@/lib/supabase/client';
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);
   const [language, setLanguage] = useState('pt-BR');
+  const [user, setUser] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
   const pathname = usePathname();
-  const profileMenuRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
+  const desktopMenuRef = useRef<HTMLDivElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const checkAuth = async () => {
+      const supabase = createClient();
+      const { data: { user } } = await supabase.auth.getUser();
+      setUser(user);
+      setLoading(false);
+    };
+    checkAuth();
+  }, []);
+
+  const handleNavigation = (href: string) => {
+    setIsProfileMenuOpen(false);
+    router.push(href);
+  };
+
+  const handleLogout = async () => {
+    const supabase = createClient();
+    await supabase.auth.signOut();
+    setUser(null);
+    setIsProfileMenuOpen(false);
+    router.push('/');
+  };
+
+  const isInPortalOrAdmin = pathname.startsWith('/portal') || pathname.startsWith('/admin');
 
   useEffect(() => {
     setIsDark(document.documentElement.classList.contains('dark'));
@@ -20,7 +50,11 @@ export function Header() {
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
-      if (profileMenuRef.current && !profileMenuRef.current.contains(event.target as Node)) {
+      const target = event.target as Node;
+      const isOutsideDesktop = desktopMenuRef.current && !desktopMenuRef.current.contains(target);
+      const isOutsideMobile = mobileMenuRef.current && !mobileMenuRef.current.contains(target);
+
+      if (isOutsideDesktop && isOutsideMobile) {
         setIsProfileMenuOpen(false);
       }
     }
@@ -82,7 +116,7 @@ export function Header() {
             ))}
 
             {/* Profile Menu */}
-            <div className="flex gap-2 border-l border-brand-cream dark:border-slate-800 pl-8 items-center relative" ref={profileMenuRef}>
+            <div className="flex gap-2 border-l border-brand-cream dark:border-slate-800 pl-8 items-center relative" ref={desktopMenuRef}>
               <div className="relative">
                 <button
                   onClick={() => setIsProfileMenuOpen(!isProfileMenuOpen)}
@@ -95,22 +129,43 @@ export function Header() {
                 {/* Dropdown Menu */}
                 {isProfileMenuOpen && (
                   <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-slate-800 rounded-lg shadow-lg border border-brand-cream dark:border-slate-700 py-2 z-50">
-                    {/* Login/Cadastro Section */}
+                    {/* User Info / Login Section */}
                     <div className="px-2 py-2 border-b border-brand-cream dark:border-slate-700">
-                      <Link
-                        href="/login"
-                        className="block px-4 py-2 text-sm text-brand-brown dark:text-brand-cream hover:bg-brand-cream dark:hover:bg-slate-700 rounded transition"
-                        onClick={() => setIsProfileMenuOpen(false)}
-                      >
-                        Fazer Login
-                      </Link>
-                      <Link
-                        href="/cadastro"
-                        className="block px-4 py-2 text-sm text-brand-brown dark:text-brand-cream hover:bg-brand-cream dark:hover:bg-slate-700 rounded transition"
-                        onClick={() => setIsProfileMenuOpen(false)}
-                      >
-                        Criar Conta
-                      </Link>
+                      {user ? (
+                        <>
+                          <div className="px-4 py-2 text-sm font-medium text-brand-brown dark:text-brand-cream">
+                            {user.email}
+                          </div>
+                          <button
+                            onClick={() => handleNavigation(isInPortalOrAdmin ? '/' : '/portal')}
+                            className="block w-full text-left px-4 py-2 text-sm text-brand-brown dark:text-brand-cream hover:bg-brand-cream dark:hover:bg-slate-700 rounded transition font-medium"
+                          >
+                            {isInPortalOrAdmin ? '← Site' : '📊 Dashboard'}
+                          </button>
+                          <button
+                            onClick={handleLogout}
+                            className="flex w-full items-center gap-2 px-4 py-2 text-sm text-brand-brown dark:text-brand-cream hover:bg-brand-cream dark:hover:bg-slate-700 rounded transition"
+                          >
+                            <LogOut className="w-4 h-4" />
+                            Sair
+                          </button>
+                        </>
+                      ) : (
+                        <>
+                          <button
+                            onClick={() => handleNavigation('/login')}
+                            className="block w-full text-left px-4 py-2 text-sm text-brand-brown dark:text-brand-cream hover:bg-brand-cream dark:hover:bg-slate-700 rounded transition"
+                          >
+                            Fazer Login
+                          </button>
+                          <button
+                            onClick={() => handleNavigation('/cadastro')}
+                            className="block w-full text-left px-4 py-2 text-sm text-brand-brown dark:text-brand-cream hover:bg-brand-cream dark:hover:bg-slate-700 rounded transition"
+                          >
+                            Criar Conta
+                          </button>
+                        </>
+                      )}
                     </div>
 
                     {/* Language Section */}
@@ -192,7 +247,7 @@ export function Header() {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center gap-2 relative" ref={profileMenuRef}>
+          <div className="md:hidden flex items-center gap-2 relative" ref={mobileMenuRef}>
             <div className="relative">
               <button
                 onClick={() => setIsProfileMenuOpen(!isProfileMenuOpen)}
@@ -205,20 +260,41 @@ export function Header() {
               {/* Mobile Dropdown */}
               {isProfileMenuOpen && (
                 <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-slate-800 rounded-lg shadow-lg border border-brand-cream dark:border-slate-700 py-2 z-50">
-                  <Link
-                    href="/login"
-                    className="block px-4 py-2 text-sm text-brand-brown dark:text-brand-cream hover:bg-brand-cream dark:hover:bg-slate-700 rounded transition"
-                    onClick={() => setIsProfileMenuOpen(false)}
-                  >
-                    Fazer Login
-                  </Link>
-                  <Link
-                    href="/cadastro"
-                    className="block px-4 py-2 text-sm text-brand-brown dark:text-brand-cream hover:bg-brand-cream dark:hover:bg-slate-700 rounded transition"
-                    onClick={() => setIsProfileMenuOpen(false)}
-                  >
-                    Criar Conta
-                  </Link>
+                  {user ? (
+                    <>
+                      <div className="px-4 py-2 text-xs font-medium text-brand-brown dark:text-brand-cream">
+                        {user.email}
+                      </div>
+                      <button
+                        onClick={() => handleNavigation(isInPortalOrAdmin ? '/' : '/portal')}
+                        className="block w-full text-left px-4 py-2 text-sm text-brand-brown dark:text-brand-cream hover:bg-brand-cream dark:hover:bg-slate-700 rounded transition font-medium"
+                      >
+                        {isInPortalOrAdmin ? '← Site' : '📊 Dashboard'}
+                      </button>
+                      <button
+                        onClick={handleLogout}
+                        className="flex w-full items-center gap-2 px-4 py-2 text-sm text-brand-brown dark:text-brand-cream hover:bg-brand-cream dark:hover:bg-slate-700 rounded transition"
+                      >
+                        <LogOut className="w-4 h-4" />
+                        Sair
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <button
+                        onClick={() => handleNavigation('/login')}
+                        className="block w-full text-left px-4 py-2 text-sm text-brand-brown dark:text-brand-cream hover:bg-brand-cream dark:hover:bg-slate-700 rounded transition"
+                      >
+                        Fazer Login
+                      </button>
+                      <button
+                        onClick={() => handleNavigation('/cadastro')}
+                        className="block w-full text-left px-4 py-2 text-sm text-brand-brown dark:text-brand-cream hover:bg-brand-cream dark:hover:bg-slate-700 rounded transition"
+                      >
+                        Criar Conta
+                      </button>
+                    </>
+                  )}
                   <div className="border-t border-brand-cream dark:border-slate-700 my-2"></div>
                   <button
                     onClick={() => {

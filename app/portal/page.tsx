@@ -1,30 +1,30 @@
-import Link from ''next/link'';
-import { Plus, Ticket, DollarSign, FileText } from ''lucide-react'';
+import Link from 'next/link';
+import { Plus, Ticket, DollarSign, FileText } from 'lucide-react';
 
 const clientTickets = [
   {
-    id: ''1'',
-    service: ''Crédito Rural PRONAF'',
-    status: ''em_andamento'',
-    date: ''2024-03-18'',
-    value: ''R$ 3.500'',
+    id: '1',
+    service: 'Crédito Rural PRONAF',
+    status: 'em_andamento',
+    date: '2024-03-18',
+    value: 'R$ 3.500',
   },
   {
-    id: ''2'',
-    service: ''Regularização CAR'',
-    status: ''aguardando_documentos'',
-    date: ''2024-03-17'',
-    value: ''R$ 2.000'',
+    id: '2',
+    service: 'Regularização CAR',
+    status: 'aguardando_documentos',
+    date: '2024-03-17',
+    value: 'R$ 2.000',
   },
 ];
 
 const statusLabels: Record<string, string> = {
-  pendente: ''Pendente'',
-  em_analise: ''Em Análise'',
-  em_andamento: ''Em Andamento'',
-  aguardando_documentos: ''Aguardando Documentos'',
-  concluido: ''Concluído'',
-  cancelado: ''Cancelado'',
+  pendente: 'Pendente',
+  em_analise: 'Em Análise',
+  em_andamento: 'Em Andamento',
+  aguardando_documentos: 'Aguardando Documentos',
+  concluido: 'Concluído',
+  cancelado: 'Cancelado',
 };
 
 export default function PortalDashboard() {
@@ -121,11 +121,11 @@ export default function PortalDashboard() {
                     {ticket.service}
                   </h3>
                   <p className="text-xs text-brand-brown-light dark:text-slate-400 mt-1">
-                    {new Date(ticket.date).toLocaleDateString(''pt-BR'')}
+                    {new Date(ticket.date).toLocaleDateString('pt-BR')}
                   </p>
                 </div>
                 <div className="text-right">
-                  <span className={`inline-block px-3 py-1 rounded-full text-xs font-semibold ${ ticket.status === ''em_andamento'' ? ''bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200'' : ''bg-orange-100 dark:bg-orange-900 text-orange-800 dark:text-orange-200''}`}>
+                  <span className={`inline-block px-3 py-1 rounded-full text-xs font-semibold ${ ticket.status === 'em_andamento' ? 'bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200' : 'bg-orange-100 dark:bg-orange-900 text-orange-800 dark:text-orange-200'}`}>
                     {statusLabels[ticket.status]}
                   </span>
                   <p className="text-sm font-bold text-brand-green mt-2">
@@ -154,3 +154,4 @@ export default function PortalDashboard() {
     </div>
   );
 }
+

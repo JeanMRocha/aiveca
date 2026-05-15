@@ -5,11 +5,11 @@ import { Mail, Phone, MapPin } from 'lucide-react';
 
 export default function ContatoPage() {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    subject: '',
-    message: '',
+    name: ',
+    email: ',
+    phone: ',
+    subject: ',
+    message: ',
   });
   const [submitted, setSubmitted] = useState(false);
 
@@ -25,7 +25,7 @@ export default function ContatoPage() {
     setSubmitted(true);
     setTimeout(() => {
       setSubmitted(false);
-      setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
+      setFormData({ name: ', email: ', phone: ', subject: ', message: ' });
     }, 3000);
   };
 
@@ -230,3 +230,4 @@ export default function ContatoPage() {
     </div>
   );
 }
+

@@ -5,6 +5,8 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { ToastProvider } from "@/contexts/ToastContext";
+import { ToastContainer } from "@/components/ToastContainer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -35,11 +37,14 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-brand-cream dark:bg-slate-950">
         <ThemeProvider>
-          <ErrorBoundary>
-            <Header />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </ErrorBoundary>
+          <ToastProvider>
+            <ErrorBoundary>
+              <Header />
+              <main className="flex-1">{children}</main>
+              <Footer />
+              <ToastContainer />
+            </ErrorBoundary>
+          </ToastProvider>
         </ThemeProvider>
       </body>
     </html>

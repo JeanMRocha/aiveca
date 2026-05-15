@@ -1,36 +1,36 @@
-import Link from ''next/link'';
-import { Plus } from ''lucide-react'';
+import Link from 'next/link';
+import { Plus } from 'lucide-react';
 
 const clientTickets = [
   {
-    id: ''1'',
-    service: ''Crédito Rural PRONAF'',
-    status: ''em_andamento'',
-    date: ''2024-03-18'',
-    value: ''R$ 3.500'',
+    id: '1',
+    service: 'Crédito Rural PRONAF',
+    status: 'em_andamento',
+    date: '2024-03-18',
+    value: 'R$ 3.500',
     progress: 60,
   },
   {
-    id: ''2'',
-    service: ''Regularização CAR'',
-    status: ''aguardando_documentos'',
-    date: ''2024-03-17'',
-    value: ''R$ 2.000'',
+    id: '2',
+    service: 'Regularização CAR',
+    status: 'aguardando_documentos',
+    date: '2024-03-17',
+    value: 'R$ 2.000',
     progress: 40,
   },
 ];
 
 const statusLabels: Record<string, string> = {
-  pendente: ''Pendente'',
-  em_analise: ''Em Análise'',
-  em_andamento: ''Em Andamento'',
-  aguardando_documentos: ''Aguardando Documentos'',
-  concluido: ''Concluído'',
-  cancelado: ''Cancelado'',
+  pendente: 'Pendente',
+  em_analise: 'Em Análise',
+  em_andamento: 'Em Andamento',
+  aguardando_documentos: 'Aguardando Documentos',
+  concluido: 'Concluído',
+  cancelado: 'Cancelado',
 };
 
 export const metadata = {
-  title: ''Minhas Solicitações - Portal AIVECA'',
+  title: 'Minhas Solicitações - Portal AIVECA',
 };
 
 export default function ClientTicketsPage() {
@@ -70,10 +70,10 @@ export default function ClientTicketsPage() {
                     {ticket.service}
                   </h3>
                   <p className="text-sm text-brand-brown-light dark:text-slate-400 mt-1">
-                    Criado em {new Date(ticket.date).toLocaleDateString(''pt-BR'')}
+                    Criado em {new Date(ticket.date).toLocaleDateString('pt-BR')}
                   </p>
                 </div>
-                <span className={`px-3 py-1 rounded-full text-xs font-semibold ${ ticket.status === ''em_andamento'' ? ''bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200'' : ticket.status === ''aguardando_documentos'' ? ''bg-orange-100 dark:bg-orange-900 text-orange-800 dark:text-orange-200'' : ''bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200''}`}>
+                <span className={`px-3 py-1 rounded-full text-xs font-semibold ${ ticket.status === 'em_andamento' ? 'bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200' : ticket.status === 'aguardando_documentos' ? 'bg-orange-100 dark:bg-orange-900 text-orange-800 dark:text-orange-200' : 'bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200'}`}>
                   {statusLabels[ticket.status]}
                 </span>
               </div>
@@ -112,3 +112,4 @@ export default function ClientTicketsPage() {
     </div>
   );
 }
+

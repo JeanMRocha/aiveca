@@ -1,31 +1,31 @@
-''use client'';
+'use client';
 
-import { useState } from ''react'';
-import Link from ''next/link'';
-import { useRouter } from ''next/navigation'';
-import { createClient } from ''@/lib/supabase/client'';
-import { ArrowLeft, Send } from ''lucide-react'';
+import { useState } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { createClient } from '@/lib/supabase/client';
+import { ArrowLeft, Send } from 'lucide-react';
 
 const services = [
-  { value: ''credito_pronaf'', label: ''Crédito Rural PRONAF'', category: ''Crédito Rural'' },
-  { value: ''credito_custeio'', label: ''Crédito Rural Custeio'', category: ''Crédito Rural'' },
-  { value: ''regularizacao_car'', label: ''Regularização CAR'', category: ''Documentação'' },
-  { value: ''art_crea'', label: ''ART CREA'', category: ''Documentação'' },
-  { value: ''consultoria'', label: ''Consultoria Técnica'', category: ''Consultoria'' },
-  { value: ''georreferenciamento'', label: ''Georreferenciamento'', category: ''Documentação'' },
+  { value: 'credito_pronaf', label: 'Crédito Rural PRONAF', category: 'Crédito Rural' },
+  { value: 'credito_custeio', label: 'Crédito Rural Custeio', category: 'Crédito Rural' },
+  { value: 'regularizacao_car', label: 'Regularização CAR', category: 'Documentação' },
+  { value: 'art_crea', label: 'ART CREA', category: 'Documentação' },
+  { value: 'consultoria', label: 'Consultoria Técnica', category: 'Consultoria' },
+  { value: 'georreferenciamento', label: 'Georreferenciamento', category: 'Documentação' },
 ];
 
 export const metadata = {
-  title: ''Nova Solicitação - Portal AIVECA'',
+  title: 'Nova Solicitação - Portal AIVECA',
 };
 
 export default function NovasolicitacaoPage() {
   const [formData, setFormData] = useState({
-    service: '''',
-    title: '''',
-    description: '''',
+    service: '',
+    title: '',
+    description: '',
   });
-  const [error, setError] = useState('''');
+  const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 
@@ -36,10 +36,10 @@ export default function NovasolicitacaoPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError('''');
+    setError('');
 
     if (!formData.service || !formData.title) {
-      setError(''Por favor, preencha os campos obrigatórios'');
+      setError('Por favor, preencha os campos obrigatórios');
       return;
     }
 
@@ -50,18 +50,18 @@ export default function NovasolicitacaoPage() {
       
       // Get current user
       const { data: { user }, error: userError } = await supabase.auth.getUser();
-      if (userError || !user) throw new Error(''Usuário não autenticado'');
+      if (userError || !user) throw new Error('Usuário não autenticado');
 
       // Create ticket
       const { data, error: createError } = await supabase
-        .from(''tickets'')
+        .from('tickets')
         .insert([
           {
             client_id: user.id,
             title: formData.title,
             description: formData.description,
-            status: ''pendente'',
-            priority: ''normal'',
+            status: 'pendente',
+            priority: 'normal',
           },
         ])
         .select()
@@ -72,7 +72,7 @@ export default function NovasolicitacaoPage() {
       // Redirect to ticket detail
       router.push(`/portal/solicitacoes/${data.id}`);
     } catch (err) {
-      setError(err instanceof Error ? err.message : ''Erro ao criar solicitação'');
+      setError(err instanceof Error ? err.message : 'Erro ao criar solicitação');
     } finally {
       setLoading(false);
     }
@@ -185,7 +185,7 @@ export default function NovasolicitacaoPage() {
               className="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-brand-green text-white rounded-lg font-semibold hover:opacity-90 transition disabled:opacity-50"
             >
               <Send className="w-5 h-5" />
-              {loading ? ''Enviando...'' : ''Enviar Solicitação''}
+              {loading ? 'Enviando...' : 'Enviar Solicitação'}
             </button>
             <Link
               href="/portal/solicitacoes"
@@ -199,3 +199,4 @@ export default function NovasolicitacaoPage() {
     </div>
   );
 }
+
