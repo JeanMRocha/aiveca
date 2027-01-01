@@ -3,6 +3,7 @@ import { AdminSidebar } from '@/components/layout/AdminSidebar';
 export const metadata = {
   title: 'Área Admin - AIVECA',
   description: 'Área restrita para administração da consultoria',
+  robots: { index: false, follow: false },
 };
 
 export default function AdminLayout({
