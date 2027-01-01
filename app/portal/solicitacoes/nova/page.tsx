@@ -15,9 +15,6 @@ const services = [
   { value: 'georreferenciamento', label: 'Georreferenciamento', category: 'Documentação' },
 ];
 
-export const metadata = {
-  title: 'Nova Solicitação - Portal AIVECA',
-};
 
 export default function NovasolicitacaoPage() {
   const [formData, setFormData] = useState({

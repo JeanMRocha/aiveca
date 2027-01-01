@@ -8,11 +8,11 @@ import { createClient } from '@/lib/supabase/client';
 
 export default function CadastroPage() {
   const [formData, setFormData] = useState({
-    email: ',
-    password: ',
-    passwordConfirm: ',
-    full_name: ',
-    phone: ',
+    email: '',
+    password: '',
+    passwordConfirm: '',
+    full_name: '',
+    phone: '',
   });
   const [showPassword, setShowPassword] = useState(false);
   const [showPasswordConfirm, setShowPasswordConfirm] = useState(false);
