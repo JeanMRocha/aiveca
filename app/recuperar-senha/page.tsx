@@ -13,7 +13,7 @@ export default function RecuperarSenhaPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-    setMessage(');
+    setMessage('');
     setLoading(true);
 
     try {
