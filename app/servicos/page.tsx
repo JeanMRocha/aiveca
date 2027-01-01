@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import Link from 'next/link';
-import { formatCurrency } from '@/lib/utils';
+
+export const metadata: Metadata = {
+  title: "Serviços",
+  description: "Crédito rural, despachante agrícola, anotações técnicas e consultoria agronômica da AIVECA.",
+  alternates: { canonical: "/servicos" },
+};
 
 export default function ServicosPage() {
   const services = [
@@ -101,17 +107,9 @@ export default function ServicosPage() {
 
               {/* Details */}
               <div className="border-t border-brand-cream dark:border-slate-700 pt-4 mb-6">
-                <div className="grid grid-cols-2 gap-4 text-center">
-                  <div>
-                    <p className="text-sm text-brand-brown-light dark:text-slate-400">Valor</p>
-                    <p className="text-xl font-bold text-brand-green">
-                      {formatCurrency(service.price)}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-brand-brown-light dark:text-slate-400">Prazo</p>
-                    <p className="text-xl font-bold text-brand-brown dark:text-white">{service.deadline} dias</p>
-                  </div>
+                <div className="text-center">
+                  <p className="text-sm text-brand-brown-light dark:text-slate-400">Valor</p>
+                  <p className="text-xl font-bold text-brand-green">Sob consulta</p>
                 </div>
               </div>
 
