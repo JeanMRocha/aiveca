@@ -3,6 +3,7 @@ import { PortalSidebar } from '@/components/layout/PortalSidebar';
 export const metadata = {
   title: 'Meu Portal - AIVECA',
   description: 'Área do cliente para gerenciar solicitações de serviços',
+  robots: { index: false, follow: false },
 };
 
 export default function PortalLayout({
