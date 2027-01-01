@@ -69,7 +69,6 @@ export function Header() {
     { href: '/servicos', label: 'Serviços' },
     { href: '/sobre', label: 'Sobre' },
     { href: '/blog', label: 'Blog' },
-    { href: '/educacional', label: 'Educacional' },
     { href: '/contato', label: 'Contato' },
   ];
 

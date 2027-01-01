@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import Link from 'next/link';
 import { Lightbulb, Award, Users, Leaf } from 'lucide-react';
+
+export const metadata: Metadata = {
+  title: "Sobre",
+  description: "Conheça a AIVECA Consultoria: história, missão e valores da consultoria agronômica de Jean e Maysa.",
+  alternates: { canonical: "/sobre" },
+};
 
 export default function SobrePage() {
   return (

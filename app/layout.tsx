@@ -19,7 +19,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AIVECA Consultoria - Serviços Agronômicos",
+  metadataBase: new URL("https://aiveca.com.br"),
+  title: {
+    default: "AIVECA Consultoria - Serviços Agronômicos",
+    template: "%s | AIVECA Consultoria",
+  },
+  alternates: { canonical: "/" },
   description: "Consultoria em agronomia: crédito rural, documentos rurais, projetos técnicos e assessoria agrícola. Jean e Maysa - Engenheiros Agrônomos.",
   keywords: ["agronomia", "consultoria agrícola", "crédito rural", "sicoob", "documentos rurais"],
 };

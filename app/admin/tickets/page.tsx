@@ -106,7 +106,7 @@ export default function TicketsPage() {
           </p>
         </div>
         <Link
-          href="/admin/tickets/novo"
+          href="/admin/tickets"
           className="flex items-center gap-2 px-6 py-3 bg-brand-green text-white rounded-lg font-semibold hover:opacity-90 transition"
         >
           <Plus className="w-5 h-5" />

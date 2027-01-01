@@ -52,11 +52,6 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/educacional" className="hover:text-brand-green">
-                  Educacional
-                </Link>
-              </li>
-              <li>
                 <Link href="/sobre" className="hover:text-brand-green">
                   Sobre Nós
                 </Link>

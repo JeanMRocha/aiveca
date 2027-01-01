@@ -1,5 +1,10 @@
+import type { Metadata } from "next";
 import Link from 'next/link';
 import { Sprout, FileText, TrendingUp, Users } from 'lucide-react';
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   const services = [
