@@ -2,7 +2,7 @@ import { createClient } from '@/lib/supabase/server';
 
 export async function getUserRole(userId: string): Promise<'admin' | 'client' | null> {
   try {
-    const supabase = createClient();
+    const supabase = await createClient();
     const { data, error } = await supabase
       .from('profiles')
       .select('role')
@@ -23,7 +23,7 @@ export async function getUserRole(userId: string): Promise<'admin' | 'client' | 
 
 export async function getAdminEmails(): Promise<string[]> {
   try {
-    const supabase = createClient();
+    const supabase = await createClient();
     const { data, error } = await supabase
       .from('profiles')
       .select('id')
