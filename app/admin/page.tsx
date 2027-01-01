@@ -207,7 +207,7 @@ export default function AdminDashboard() {
 
       {/* Quick Actions */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Link href="/admin/tickets/novo" className="group">
+        <Link href="/admin/tickets" className="group">
           <div className="bg-brand-green dark:bg-brand-green dark:bg-opacity-20 text-white p-6 rounded-lg hover:shadow-lg transition cursor-pointer">
             <h3 className="font-bold mb-2">Novo Ticket</h3>
             <p className="text-sm text-opacity-90 mb-4">Criar uma nova solicitação</p>
