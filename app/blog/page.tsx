@@ -41,8 +41,9 @@ const posts = [
 ];
 
 export const metadata = {
-  title: 'Blog - AIVECA Consultoria Agronômica',
+  title: 'Blog',
   description: 'Artigos e dicas sobre crédito rural, documentação agrícola e consultoria agronômica.',
+  alternates: { canonical: '/blog' },
 };
 
 export default function BlogPage() {
@@ -105,19 +106,6 @@ export default function BlogPage() {
               </article>
             </Link>
           ))}
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="bg-brand-green dark:bg-brand-green dark:bg-opacity-20 text-white py-12 px-4">
-        <div className="max-w-7xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-6 text-white">Quer aprender mais?</h2>
-          <Link
-            href="/educacional"
-            className="px-8 py-3 bg-white text-brand-green rounded-lg font-medium hover:bg-opacity-90 transition"
-          >
-            Acesse Nosso Conteúdo Educacional
-          </Link>
         </div>
       </section>
     </div>
